@@ -11,6 +11,7 @@ builder.Services.AddRazorComponents();
 
 builder.Services.AddSingleton<IInventoryRespository, InventoryRepository>();
 builder.Services.AddTransient<IViewInventoriesByNameUseCase, ViewInventoriesByNameUseCase>();
+builder.Services.AddTransient<IAddInventoryUseCase, AddInventoryUseCase>();
 
 var app = builder.Build();
 

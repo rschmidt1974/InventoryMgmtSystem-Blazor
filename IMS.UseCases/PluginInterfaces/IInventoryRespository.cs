@@ -7,6 +7,7 @@ namespace IMS.UseCases.PluginInterfaces
 {
     public interface IInventoryRespository
     {
+        Task AddInventoryAsync(Inventory inventory);
         Task<IEnumerable<Inventory>> GetInventoriesByNameAsync(string name);
     }
 }
