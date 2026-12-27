@@ -1,0 +1,66 @@
+﻿@page "/editinventory/{InventoryId:int}"
+
+@inject IViewInventoryByIdUseCase ViewInventoryByIdUseCase
+@inject IEditInventoryUseCase EditInventoryUseCase
+@inject NavigationManager NavigationManager
+
+<h3>Edit Inventory</h3>
+<br />
+@if (this.inventory is not null)
+{
+    <EditForm Model="inventory" FormName="formInventory" OnValidSubmit="Update">
+        <dataannotationsvalidator />
+        <ValidationSummary />
+
+        <InputNumber id="inventoryId" @bind-Value="inventory.InventoryId" class="form-control" hidden />
+
+        <div class="form-group">
+            <label for="inventoryName">Inventory Name</label>
+            <InputText id="inventoryName" @bind-Value="inventory.InventoryName" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <InputNumber id="quantity" @bind-Value="inventory.Quantity" class="form-control" />
+        </div>
+        <div class="form-group">
+            <label for="price">Price</label>
+            <InputNumber id="price" @bind-Value="inventory.Price" class="form-control" />
+        </div>
+        <br />
+        <button type="submit" class="btn btn-primary">Update</button>
+        &nbsp;
+        <a href="/inventories" class="btn btn-secondary">Cancel</a>
+    </EditForm>
+}
+else
+{
+    <p>Loading...</p>
+}
+
+@code {
+
+    [Parameter]
+    public int InventoryId { get; set; }
+
+    [SupplyParameterFromForm]
+    private Inventory? inventory { get; set; }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        this.inventory ??= await ViewInventoryByIdUseCase.ExecuteAsync(this.InventoryId);
+
+        if (this.inventory is null)
+        {
+            NavigationManager.NotFound();
+        }
+    }
+
+    private async Task Update()
+    {
+        if (inventory is not null)
+        {
+            await EditInventoryUseCase.ExecuteAsync(inventory);
+            NavigationManager.NavigateTo("/inventories");
+        }       
+    }
+}

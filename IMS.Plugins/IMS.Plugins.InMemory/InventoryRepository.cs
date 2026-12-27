@@ -20,9 +20,11 @@ namespace IMS.Plugins.InMemory
 
         public Task AddInventoryAsync(Inventory inventory)
         {
+            // Check if the inventory name already exists
             if (_inventories.Any(x => x.InventoryName.Equals(inventory.InventoryName, StringComparison.OrdinalIgnoreCase)))
             { return Task.CompletedTask; }
-            
+
+            // Assign a new InventoryId based on the maximum existing InventoryId
             var maxId = _inventories.Max(x => x.InventoryId);
             inventory.InventoryId = maxId + 1;
 
@@ -35,6 +37,29 @@ namespace IMS.Plugins.InMemory
             if (string.IsNullOrWhiteSpace(name)) return await Task.FromResult(_inventories);
 
             return _inventories.Where(x => x.InventoryName.Contains(name, StringComparison.OrdinalIgnoreCase));
+        }
+
+        public async Task<Inventory?> GetInventoryByIdAsync(int inventoryId)
+        {
+            return await Task.FromResult(_inventories.FirstOrDefault(x => x.InventoryId == inventoryId));
+        }
+
+        public Task UpdateInventoryAsync(Inventory inventory)
+        {
+            // Check if the inventory name already exists for a different inventory
+            if (_inventories.Any(x => x.InventoryId != inventory.InventoryId && 
+            x.InventoryName.Equals(inventory.InventoryName, StringComparison.OrdinalIgnoreCase)))
+            { return Task.CompletedTask; }
+
+            // Find the inventory to update
+            var invToUpdate = _inventories.FirstOrDefault(x => x.InventoryId == inventory.InventoryId);
+            if (invToUpdate != null)
+            {
+                invToUpdate.InventoryName = inventory.InventoryName;
+                invToUpdate.Quantity = inventory.Quantity;
+                invToUpdate.Price = inventory.Price;
+            }
+            return Task.CompletedTask;
         }
     }
 }
