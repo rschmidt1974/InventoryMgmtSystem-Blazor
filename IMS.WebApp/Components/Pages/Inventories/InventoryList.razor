@@ -3,11 +3,17 @@
 <h3>Inventory List</h3>
 <br /> 
 <br />
-
-<InventoryListComponent />
+<SearchComponent OnSearch="HandleSearch" />
+<br />
+<InventoryListComponent SearchInventoryFilter="@searchFilter" />
 <br />
 <a href="/addinventory" class="btn btn-primary">Add Inventory</a>
 
 @code {
+    private string? searchFilter;
 
+    private void HandleSearch(string filter)
+    {
+        searchFilter = filter;
+    }
 }
