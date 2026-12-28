@@ -5,11 +5,11 @@ namespace IMS.Plugins.InMemory
 {
     public class InventoryRepository : IInventoryRespository
     {
-        private List<Inventory> _inventories;
+        private List<Inventory> inventories;
 
         public InventoryRepository()
         {
-            _inventories = new List<Inventory>()
+            inventories = new List<Inventory>()
             {
                 new Inventory { InventoryId = 1, InventoryName = "Bike Seat", Quantity = 10, Price = 2},
                 new Inventory { InventoryId = 2, InventoryName = "Bike Frame", Quantity = 10, Price = 15},
@@ -21,48 +21,48 @@ namespace IMS.Plugins.InMemory
         public Task AddInventoryAsync(Inventory inventory)
         {
             // Check if the inventory name already exists
-            if (_inventories.Any(x => x.InventoryName.Equals(inventory.InventoryName, StringComparison.OrdinalIgnoreCase)))
+            if (inventories.Any(x => x.InventoryName.Equals(inventory.InventoryName, StringComparison.OrdinalIgnoreCase)))
             { return Task.CompletedTask; }
 
             // Assign a new InventoryId based on the maximum existing InventoryId
-            var maxId = _inventories.Max(x => x.InventoryId);
+            var maxId = inventories.Max(x => x.InventoryId);
             inventory.InventoryId = maxId + 1;
 
-            _inventories.Add(inventory);
+            inventories.Add(inventory);
             return Task.CompletedTask;
         }
 
         public Task DeleteInventoryByIdAsync(int inventoryId)
         {
-            var inventory = _inventories.FirstOrDefault(x => x.InventoryId == inventoryId);
+            var inventory = inventories.FirstOrDefault(x => x.InventoryId == inventoryId);
             if (inventory != null)
             {
-                _inventories.Remove(inventory);
+                inventories.Remove(inventory);
             }
             return Task.CompletedTask;
         }
 
         public async Task<IEnumerable<Inventory>> GetInventoriesByNameAsync(string name)
         {
-            if (string.IsNullOrWhiteSpace(name)) return await Task.FromResult(_inventories);
+            if (string.IsNullOrWhiteSpace(name)) return await Task.FromResult(inventories);
 
-            return _inventories.Where(x => x.InventoryName.Contains(name, StringComparison.OrdinalIgnoreCase));
+            return inventories.Where(x => x.InventoryName.Contains(name, StringComparison.OrdinalIgnoreCase));
         }
 
         public async Task<Inventory?> GetInventoryByIdAsync(int inventoryId)
         {
-            return await Task.FromResult(_inventories.FirstOrDefault(x => x.InventoryId == inventoryId));
+            return await Task.FromResult(inventories.FirstOrDefault(x => x.InventoryId == inventoryId));
         }
 
         public Task UpdateInventoryAsync(Inventory inventory)
         {
             // Check if the inventory name already exists for a different inventory
-            if (_inventories.Any(x => x.InventoryId != inventory.InventoryId && 
+            if (inventories.Any(x => x.InventoryId != inventory.InventoryId && 
             x.InventoryName.Equals(inventory.InventoryName, StringComparison.OrdinalIgnoreCase)))
             { return Task.CompletedTask; }
 
             // Find the inventory to update
-            var invToUpdate = _inventories.FirstOrDefault(x => x.InventoryId == inventory.InventoryId);
+            var invToUpdate = inventories.FirstOrDefault(x => x.InventoryId == inventory.InventoryId);
             if (invToUpdate != null)
             {
                 invToUpdate.InventoryName = inventory.InventoryName;

@@ -7,11 +7,11 @@ using System.Text;
 
 namespace IMS.UseCases.Inventories
 {
-    public class ViewInventoriesByNameUseCase : IViewInventoriesByNameUseCase
+    public class ViewProductsByNameUseCase : IViewInventoriesByNameUseCase
     {
         private readonly IInventoryRespository inventoryRepository;
 
-        public ViewInventoriesByNameUseCase(IInventoryRespository inventoryRepository)
+        public ViewProductsByNameUseCase(IInventoryRespository inventoryRepository)
         {
             this.inventoryRepository = inventoryRepository;
         }
