@@ -1,0 +1,45 @@
+﻿@page "/addproduct"
+
+@inject IAddProductUseCase AddProductUseCase
+@inject NavigationManager NavigationManager
+
+<h3>Add Product</h3>
+<br />
+
+<EditForm Model="product" FormName="formProduct" OnValidSubmit="Save">
+    <dataannotationsvalidator />
+    <ValidationSummary />
+
+    <div class="form-group">
+        <label for="productName">Product Name</label>
+        <InputText id="productName" @bind-Value="product.ProductName" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label for="quantity">Quantity</label>
+        <InputNumber id="quantity" @bind-Value="product.Quantity" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label for="price">Price</label>
+        <InputNumber id="price" @bind-Value="product.Price" class="form-control" />
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary">Save</button>
+    &nbsp;
+    <a href="/products" class="btn btn-secondary">Cancel</a>
+   
+</EditForm>
+
+@code {
+
+    [SupplyParameterFromForm]
+    private Product product { get; set; } = new Product();
+
+    private async Task Save()
+    {
+        await AddProductUseCase.ExecuteAsync(product);
+
+        NavigationManager.NavigateTo("/products");
+    }
+}

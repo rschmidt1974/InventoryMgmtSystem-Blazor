@@ -11,14 +11,14 @@ namespace IMS.Plugins.InMemory
         {
             _products = new List<Product>()
             {
-                new Product { ProductId = 1, ProductName = "Bike Seat", Quantity = 10, Price = 2},
-                new Product { ProductId = 2, ProductName = "Bike Frame", Quantity = 10, Price = 15}
+                new Product { ProductId = 1, ProductName = "Bike", Quantity = 25, Price = 250},
+                new Product { ProductId = 2, ProductName = "Scooter", Quantity = 10, Price = 100}
             };
         }
 
-        public Task AddInventoryAsync(Product product)
+        public Task AddProductAsync(Product product)
         {
-            // Check if the inventory name already exists
+            // Check if the product name already exists
             if (_products.Any(x => x.ProductName.Equals(product.ProductName, StringComparison.OrdinalIgnoreCase)))
             { return Task.CompletedTask; }
 
@@ -30,7 +30,7 @@ namespace IMS.Plugins.InMemory
             return Task.CompletedTask;
         }
 
-        public Task DeleteInventoryByIdAsync(int productId)
+        public Task DeleteProductByIdAsync(int productId)
         {
             var product = _products.FirstOrDefault(x => x.ProductId == productId);
             if (product != null)
